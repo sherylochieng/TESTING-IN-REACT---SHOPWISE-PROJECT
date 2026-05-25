@@ -95,6 +95,8 @@ import { CartDrawer } from "./components/features/CartDrawer";
 import { LoginForm } from "./components/features/LoginForm";
 import { SignupForm } from "./components/features/SignupForm";
 import { About } from "./pages/About";
+import Dashboard from "./pages/Dashboard";
+import LoginTest from "./pages/LoginTest";
 
 // ── Pages ─────────────────────────────────────────────────
 
@@ -159,6 +161,8 @@ export default function App() {
             <Link to="/" className="hover:text-stone-900 transition-colors">Shop</Link>
             <Link to="/about" className="hover:text-stone-900 transition-colors">About</Link>
             <Link to="/auth" className="hover:text-stone-900 transition-colors">Login / Sign up</Link>
+            <Link to="/dashboard" className="hover:text-stone-900 transition-colors">Dashboard</Link>
+            <Link to="/loginTest" className="hover:text-stone-900 transition-colors">Login Test</Link>
           </div>
         </nav>
 
@@ -167,6 +171,9 @@ export default function App() {
           <Route path="/" element={<HomePage cart={cart} />} />
           <Route path="/about" element={<About />} />
           <Route path="/auth" element={<AuthPage />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/loginTest" element={<LoginTest />} />
+
         </Routes>
 
         {/* Cart drawer — available on all pages */}
@@ -183,6 +190,8 @@ export default function App() {
           onDeleteItem={cart.deleteItem}
           onClearCart={cart.clearCart}
         />
+
+
       </div>
     </BrowserRouter>
   );
